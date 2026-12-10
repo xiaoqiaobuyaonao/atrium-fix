@@ -1,0 +1,49 @@
+name: Build Atrium 3.2.0 (Win+D widget fix)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 90
+    steps:
+      - name: Check out upstream v3.2.0 source
+        uses: actions/checkout@v4
+        with:
+          repository: wynter-yaxley/atrium-desktop
+          ref: v3.2.0
+          fetch-depth: 0
+
+      - name: Set up .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Apply focused Win+D widget visibility fix
+        shell: pwsh
+        run: |
+          $b64 = 'LS0tIGEvbmF0aXZlL2NvcmUvdWkvd2lkZ2V0X3N0YWNraW5nLmNwcAorKysgYi9uYXRpdmUvY29yZS91aS93aWRnZXRfc3RhY2tpbmcuY3BwCkBAIC0zNjAsNyArMzYwLDEwIEBACiB7CiAgICAgY29uc3QgYm9vbCBhbGxXaWRnZXRzU2hvd24gPSBzdGQ6OnJhbmdlczo6YWxsX29mKHdpZGdldEh3bmRzLCBbXShIV05EIGh3KSB7IHJldHVybiBJc1dpbmRvd1Zpc2libGUoaHcpICYmICFJc0ljb25pYyhodyk7IH0pOwogICAgIGNvbnN0IGJvb2wgZmxvb3JDbGVhciA9IHBsYW4udG9wbW9zdEZsb29yIHx8ICF0b3Btb3N0Rmxvb3JId25kIHx8ICEoR2V0V2luZG93TG9uZ1B0clcodG9wbW9zdEZsb29ySHduZCwgR1dMX0VYU1RZTEUpICYgV1NfRVhfVE9QTU9TVCk7Ci0gICAgaWYgKHBsYW4uYWxyZWFkeU9yZGVyZWQgJiYgYWxsV2lkZ2V0c1Nob3duICYmIGZsb29yQ2xlYXIpIHsKKyAgICAvLyBPbiBTaG93IERlc2t0b3AgV2luZG93cyBjYW4gcGVlbCBhIHdpZGdldCBvZmYgdGhlIHNjcmVlbiB3aXRob3V0IGNoYW5naW5nCisgICAgLy8gSXNXaW5kb3dWaXNpYmxlL0lzSWNvbmljIGluIHRoZSBzbmFwc2hvdC4gS2VlcCBhcHBseWluZyB0aGUgb3JkZXIgZXZlcnkgc2FmZXR5CisgICAgLy8gdGljayB3aGlsZSBTaG93IERlc2t0b3AgaXMgYWN0aXZlIGluc3RlYWQgb2YgdHJ1c3RpbmcgdGhlIGNhY2hlZCAib3JkZXJlZCIgc3RhdGUuCisgICAgaWYgKHBsYW4uYWxyZWFkeU9yZGVyZWQgJiYgYWxsV2lkZ2V0c1Nob3duICYmIGZsb29yQ2xlYXIgJiYgIXBsYW4uc2hvd0Rlc2t0b3ApIHsKICAgICAgICAgaWYgKHJlc3RvcmVkVmlzaWJpbGl0eSkKICAgICAgICAgICAgICpyZXN0b3JlZFZpc2liaWxpdHkgPSBmYWxzZTsKICAgICAgICAgcmV0dXJuOwpAQCAtMzY4LDcgKzM3MSwxMSBAQAogICAgIGJvb2wgcmVzdG9yZWQgPSBmYWxzZTsKICAgICBmb3IgKEhXTkQgaHcgOiB3aWRnZXRId25kcykgewogICAgICAgICBpZiAoSXNJY29uaWMoaHcpKSB7Ci0gICAgICAgICAgICBTaG93V2luZG93KGh3LCBTV19TSE9XTk9BQ1RJVkFURSk7CisgICAgICAgICAgICAvLyBTV19TSE9XTk9BQ1RJVkFURSBkb2VzIG5vdCByZWxpYWJseSByZXN0b3JlIGEgd2luZG93IHRoYXQgU2hvdyBEZXNrdG9wIG1pbmltaXplZC4KKyAgICAgICAgICAgIC8vIFNXX1JFU1RPUkUgYnJpbmdzIGl0IGJhY2s7IHRoZSB6LW9yZGVyIHBhc3MgYmVsb3cgcHV0cyBpdCBpbiB0aGUgcmlnaHQgYmFuZC4KKyAgICAgICAgICAgIFNob3dXaW5kb3coaHcsIFNXX1JFU1RPUkUpOworICAgICAgICAgICAgaWYgKHBsYW4udG9wbW9zdEZsb29yKQorICAgICAgICAgICAgICAgIFNldFdpbmRvd1BvcyhodywgSFdORF9UT1BNT1NULCAwLCAwLCAwLCAwLCBrRmxhZ3MpOwogICAgICAgICAgICAgcmVzdG9yZWQgPSB0cnVlOwogICAgICAgICB9CiAgICAgfQotLS0gYS9uYXRpdmUvY29yZS91aS9kZXNrdG9wX3dpZGdldHMuY3BwCisrKyBiL25hdGl2ZS9jb3JlL3VpL2Rlc2t0b3Bfd2lkZ2V0cy5jcHAKQEAgLTUwOCw5ICs1MDgsMTYgQEAKICAgICBpZiAoIW1vbml0b3JfIHx8ICFHZXRNb25pdG9ySW5mb1cobW9uaXRvcl8sICZtaSkpCiAgICAgICAgIEdldE1vbml0b3JJbmZvVyhNb25pdG9yRnJvbVBvaW50KFBPSU5UezAsIDB9LCBNT05JVE9SX0RFRkFVTFRUT1BSSU1BUlkpLCAmbWkpOwogICAgIHN0ZDo6dmVjdG9yPEhXTkQ+IGh3bmRzOwotICAgIGZvciAoYXV0byYgdyA6IHdpZGdldHNfKQotICAgICAgICBpZiAody0+c3VyZmFjZSAmJiB3LT5zdXJmYWNlLT5WaXNpYmxlKCkpCi0gICAgICAgICAgICBod25kcy5wdXNoX2JhY2sody0+c3VyZmFjZS0+SHduZCgpKTsKKyAgICBmb3IgKGF1dG8mIHcgOiB3aWRnZXRzXykgeworICAgICAgICBpZiAoIXctPnN1cmZhY2UpCisgICAgICAgICAgICBjb250aW51ZTsKKyAgICAgICAgY29uc3QgSFdORCBodyA9IHctPnN1cmZhY2UtPkh3bmQoKTsKKyAgICAgICAgLy8gU2hvdyBEZXNrdG9wIGNhbiBtaW5pbWl6ZSBvciBoaWRlIGEgd2lkZ2V0IHdpbmRvdyB3aGlsZSB0aGUgc3VyZmFjZSBzdGlsbAorICAgICAgICAvLyBjb25zaWRlcnMgaXQgdmlzaWJsZS4gSGFuZCB0aG9zZSB3aW5kb3dzIHRvIEFwcGx5V2lkZ2V0Wk9yZGVyIHNvIGl0cworICAgICAgICAvLyByZXN0b3JlIHBhdGggYWN0dWFsbHkgcnVuczsgb3RoZXJ3aXNlIHRoZSB3aWRnZXQgc3RheXMgaW52aXNpYmxlLgorICAgICAgICBpZiAody0+c3VyZmFjZS0+VmlzaWJsZSgpIHx8IElzSWNvbmljKGh3KSB8fCAhSXNXaW5kb3dWaXNpYmxlKGh3KSkKKyAgICAgICAgICAgIGh3bmRzLnB1c2hfYmFjayhodyk7CisgICAgfQogICAgIGlmIChod25kcy5lbXB0eSgpKSB7CiAgICAgICAgIHpNb3ZpbmdfID0gZmFsc2U7CiAgICAgICAgIHJldHVybjsK'
+          [IO.File]::WriteAllText('widget-fix.patch', [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($b64)))
+          git apply --verbose widget-fix.patch
+          if ($LASTEXITCODE) { throw 'Failed to apply widget fix patch' }
+
+      - name: Build portable package with official script
+        shell: pwsh
+        run: ./tools/build.ps1 -Zip
+
+      - name: Publish fixed installer as release asset
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $zip = Get-ChildItem -LiteralPath dist -Filter 'Atrium-*-win-x64.zip' | Select-Object -First 1
+          if (-not $zip) { throw 'No package zip found in dist/' }
+          gh release create v3.2.0-widget-fix `
+            --title "Atrium Desktop v3.2.0 - Win+D widget fix" `
+            --notes "Built from upstream v3.2.0 with only the Win+D desktop-widget restore fix applied. All other functionality unchanged." `
+            $zip.FullName
+          if ($LASTEXITCODE) { throw 'Failed to publish release' }
