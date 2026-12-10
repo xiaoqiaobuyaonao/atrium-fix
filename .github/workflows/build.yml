@@ -35,14 +35,23 @@ jobs:
         shell: pwsh
         run: ./tools/build.ps1 -Zip
 
+      - name: Upload package as Actions artifact (fallback download)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Atrium-3.2.0-widget-fix
+          path: dist/Atrium-*-win-x64.zip
+          if-no-files-found: error
+
       - name: Publish fixed installer as release asset
         shell: pwsh
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           $zip = Get-ChildItem -LiteralPath dist -Filter 'Atrium-*-win-x64.zip' | Select-Object -First 1
           if (-not $zip) { throw 'No package zip found in dist/' }
           gh release create v3.2.0-widget-fix `
+            --repo ${{ github.repository }} `
             --title "Atrium Desktop v3.2.0 - Win+D widget fix" `
             --notes "Built from upstream v3.2.0 with only the Win+D desktop-widget restore fix applied. All other functionality unchanged." `
             $zip.FullName
