@@ -1,4 +1,4 @@
-name: Build Atrium 3.2.0 (Win+D widget fix)
+name: Build Atrium 3.2.0 (Win+D widget fix v2)
 
 on:
   workflow_dispatch:
@@ -23,22 +23,24 @@ jobs:
         with:
           global-json-file: global.json
 
-      - name: Apply focused Win+D widget visibility fix
+      - name: Apply Win+D widget visibility fix v2
         shell: pwsh
         run: |
-          $b64 = 'LS0tIGEvbmF0aXZlL2NvcmUvdWkvd2lkZ2V0X3N0YWNraW5nLmNwcAorKysgYi9uYXRpdmUvY29yZS91aS93aWRnZXRfc3RhY2tpbmcuY3BwCkBAIC0zNjAsNyArMzYwLDEwIEBACiB7CiAgICAgY29uc3QgYm9vbCBhbGxXaWRnZXRzU2hvd24gPSBzdGQ6OnJhbmdlczo6YWxsX29mKHdpZGdldEh3bmRzLCBbXShIV05EIGh3KSB7IHJldHVybiBJc1dpbmRvd1Zpc2libGUoaHcpICYmICFJc0ljb25pYyhodyk7IH0pOwogICAgIGNvbnN0IGJvb2wgZmxvb3JDbGVhciA9IHBsYW4udG9wbW9zdEZsb29yIHx8ICF0b3Btb3N0Rmxvb3JId25kIHx8ICEoR2V0V2luZG93TG9uZ1B0clcodG9wbW9zdEZsb29ySHduZCwgR1dMX0VYU1RZTEUpICYgV1NfRVhfVE9QTU9TVCk7Ci0gICAgaWYgKHBsYW4uYWxyZWFkeU9yZGVyZWQgJiYgYWxsV2lkZ2V0c1Nob3duICYmIGZsb29yQ2xlYXIpIHsKKyAgICAvLyBPbiBTaG93IERlc2t0b3AgV2luZG93cyBjYW4gcGVlbCBhIHdpZGdldCBvZmYgdGhlIHNjcmVlbiB3aXRob3V0IGNoYW5naW5nCisgICAgLy8gSXNXaW5kb3dWaXNpYmxlL0lzSWNvbmljIGluIHRoZSBzbmFwc2hvdC4gS2VlcCBhcHBseWluZyB0aGUgb3JkZXIgZXZlcnkgc2FmZXR5CisgICAgLy8gdGljayB3aGlsZSBTaG93IERlc2t0b3AgaXMgYWN0aXZlIGluc3RlYWQgb2YgdHJ1c3RpbmcgdGhlIGNhY2hlZCAib3JkZXJlZCIgc3RhdGUuCisgICAgaWYgKHBsYW4uYWxyZWFkeU9yZGVyZWQgJiYgYWxsV2lkZ2V0c1Nob3duICYmIGZsb29yQ2xlYXIgJiYgIXBsYW4uc2hvd0Rlc2t0b3ApIHsKICAgICAgICAgaWYgKHJlc3RvcmVkVmlzaWJpbGl0eSkKICAgICAgICAgICAgICpyZXN0b3JlZFZpc2liaWxpdHkgPSBmYWxzZTsKICAgICAgICAgcmV0dXJuOwpAQCAtMzY4LDcgKzM3MSwxMSBAQAogICAgIGJvb2wgcmVzdG9yZWQgPSBmYWxzZTsKICAgICBmb3IgKEhXTkQgaHcgOiB3aWRnZXRId25kcykgewogICAgICAgICBpZiAoSXNJY29uaWMoaHcpKSB7Ci0gICAgICAgICAgICBTaG93V2luZG93KGh3LCBTV19TSE9XTk9BQ1RJVkFURSk7CisgICAgICAgICAgICAvLyBTV19TSE9XTk9BQ1RJVkFURSBkb2VzIG5vdCByZWxpYWJseSByZXN0b3JlIGEgd2luZG93IHRoYXQgU2hvdyBEZXNrdG9wIG1pbmltaXplZC4KKyAgICAgICAgICAgIC8vIFNXX1JFU1RPUkUgYnJpbmdzIGl0IGJhY2s7IHRoZSB6LW9yZGVyIHBhc3MgYmVsb3cgcHV0cyBpdCBpbiB0aGUgcmlnaHQgYmFuZC4KKyAgICAgICAgICAgIFNob3dXaW5kb3coaHcsIFNXX1JFU1RPUkUpOworICAgICAgICAgICAgaWYgKHBsYW4udG9wbW9zdEZsb29yKQorICAgICAgICAgICAgICAgIFNldFdpbmRvd1BvcyhodywgSFdORF9UT1BNT1NULCAwLCAwLCAwLCAwLCBrRmxhZ3MpOwogICAgICAgICAgICAgcmVzdG9yZWQgPSB0cnVlOwogICAgICAgICB9CiAgICAgfQotLS0gYS9uYXRpdmUvY29yZS91aS9kZXNrdG9wX3dpZGdldHMuY3BwCisrKyBiL25hdGl2ZS9jb3JlL3VpL2Rlc2t0b3Bfd2lkZ2V0cy5jcHAKQEAgLTUwOCw5ICs1MDgsMTYgQEAKICAgICBpZiAoIW1vbml0b3JfIHx8ICFHZXRNb25pdG9ySW5mb1cobW9uaXRvcl8sICZtaSkpCiAgICAgICAgIEdldE1vbml0b3JJbmZvVyhNb25pdG9yRnJvbVBvaW50KFBPSU5UezAsIDB9LCBNT05JVE9SX0RFRkFVTFRUT1BSSU1BUlkpLCAmbWkpOwogICAgIHN0ZDo6dmVjdG9yPEhXTkQ+IGh3bmRzOwotICAgIGZvciAoYXV0byYgdyA6IHdpZGdldHNfKQotICAgICAgICBpZiAody0+c3VyZmFjZSAmJiB3LT5zdXJmYWNlLT5WaXNpYmxlKCkpCi0gICAgICAgICAgICBod25kcy5wdXNoX2JhY2sody0+c3VyZmFjZS0+SHduZCgpKTsKKyAgICBmb3IgKGF1dG8mIHcgOiB3aWRnZXRzXykgeworICAgICAgICBpZiAoIXctPnN1cmZhY2UpCisgICAgICAgICAgICBjb250aW51ZTsKKyAgICAgICAgY29uc3QgSFdORCBodyA9IHctPnN1cmZhY2UtPkh3bmQoKTsKKyAgICAgICAgLy8gU2hvdyBEZXNrdG9wIGNhbiBtaW5pbWl6ZSBvciBoaWRlIGEgd2lkZ2V0IHdpbmRvdyB3aGlsZSB0aGUgc3VyZmFjZSBzdGlsbAorICAgICAgICAvLyBjb25zaWRlcnMgaXQgdmlzaWJsZS4gSGFuZCB0aG9zZSB3aW5kb3dzIHRvIEFwcGx5V2lkZ2V0Wk9yZGVyIHNvIGl0cworICAgICAgICAvLyByZXN0b3JlIHBhdGggYWN0dWFsbHkgcnVuczsgb3RoZXJ3aXNlIHRoZSB3aWRnZXQgc3RheXMgaW52aXNpYmxlLgorICAgICAgICBpZiAody0+c3VyZmFjZS0+VmlzaWJsZSgpIHx8IElzSWNvbmljKGh3KSB8fCAhSXNXaW5kb3dWaXNpYmxlKGh3KSkKKyAgICAgICAgICAgIGh3bmRzLnB1c2hfYmFjayhodyk7CisgICAgfQogICAgIGlmIChod25kcy5lbXB0eSgpKSB7CiAgICAgICAgIHpNb3ZpbmdfID0gZmFsc2U7CiAgICAgICAgIHJldHVybjsK'
-          [IO.File]::WriteAllText('widget-fix.patch', [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($b64)))
-          git apply --verbose widget-fix.patch
-          if ($LASTEXITCODE) { throw 'Failed to apply widget fix patch' }
+          $b64 = 'LS0tIGEvbmF0aXZlL2NvcmUvdWkvd2lkZ2V0X3N0YWNraW5nLmNwcAorKysgYi9uYXRpdmUvY29yZS91aS93aWRnZXRfc3RhY2tpbmcuY3BwCkBAIC0yODQsNyArMjg0LDExIEBACiAgICAgICAgICAgICBmZ0lkeCA9IGk7CiAgICAgY29uc3QgYm9vbCBmZ0lzQXBwID0gZmdJZHggPCB3aW5kb3dzLnNpemUoKSAmJiAhZmdJc0hvc3QgJiYgIWZnSXNPdXJzICYmICF3aW5kb3dzW2ZnSWR4XS5vdXJzICYmICFJc1NoZWxsU3VyZmFjZSh3aW5kb3dzW2ZnSWR4XS5jbHMpOwogICAgIHBsYW4uc2hvd0Rlc2t0b3AgPSBwbGFuLmRlc2t0b3BSYWlzZWQgJiYgIXNjYW4ubG93ZXN0QWJvdmUgJiYgIXNjYW4uZmdJc0FwcE9uTW9uaXRvciAmJiAhZmdJc0FwcDsKLSAgICBwbGFuLnRvcG1vc3RGbG9vciA9IHBsYW4uc2hvd0Rlc2t0b3A7CisgICAgLy8gV2luK0QgZml4ICMxOiBXaW5kb3dzIGhpZGVzIHRvcG1vc3Qgd2luZG93cyBkdXJpbmcgU2hvdyBEZXNrdG9wLiBBdHJpdW0gdXNlZAorICAgIC8vIHRvIHByb21vdGUgd2lkZ2V0IHN1cmZhY2VzIGludG8gdGhlIHRvcG1vc3QgYmFuZCBvbiBXaW4rRCAoY29yZS5sb2c6CisgICAgLy8gInNob3ctZGVza3RvcCB0b3Btb3N0PTEiKSwgd2hpY2ggaXMgd2h5IHRoZXkgdmFuaXNoZWQgd2hpbGUgZGVza3RvcAorICAgIC8vIGljb25zIHN0YXllZC4gS2VlcCB3aWRnZXRzIGluIHRoZSBub3JtYWwgZGVza3RvcCBsYXllciBpbnN0ZWFkLgorICAgIHBsYW4udG9wbW9zdEZsb29yID0gZmFsc2U7CiAKICAgICAvLyBEaXJlY3RseSBhYm92ZSB0aGUgZGVza3RvcCBob3N0OiB3aGF0ZXZlciBjYW4gYmUgc2VlbiBpcyBhYm92ZSBpdCwgc28gbm8gd2luZG93IGlzIGV2ZXIgY292ZXJlZCwKICAgICAvLyB3aGljaGV2ZXIgd2luZG93cyBjb3VudCBhcyBhcHBzICgjMTQ1LCBhIHdpbmRvdyBtaW5pbWl6ZWQgb3IgcmVzdG9yaW5nKS4KQEAgLTM2MCw3ICszNjQsOSBAQAogewogICAgIGNvbnN0IGJvb2wgYWxsV2lkZ2V0c1Nob3duID0gc3RkOjpyYW5nZXM6OmFsbF9vZih3aWRnZXRId25kcywgW10oSFdORCBodykgeyByZXR1cm4gSXNXaW5kb3dWaXNpYmxlKGh3KSAmJiAhSXNJY29uaWMoaHcpOyB9KTsKICAgICBjb25zdCBib29sIGZsb29yQ2xlYXIgPSBwbGFuLnRvcG1vc3RGbG9vciB8fCAhdG9wbW9zdEZsb29ySHduZCB8fCAhKEdldFdpbmRvd0xvbmdQdHJXKHRvcG1vc3RGbG9vckh3bmQsIEdXTF9FWFNUWUxFKSAmIFdTX0VYX1RPUE1PU1QpOwotICAgIGlmIChwbGFuLmFscmVhZHlPcmRlcmVkICYmIGFsbFdpZGdldHNTaG93biAmJiBmbG9vckNsZWFyKSB7CisgICAgLy8gV2luK0QgZml4ICMyOiBrZWVwIHJlLWFwcGx5aW5nIHRoZSB6LW9yZGVyIG9uIGV2ZXJ5IHNhZmV0eSB0aWNrIHdoaWxlCisgICAgLy8gU2hvdyBEZXNrdG9wIGlzIGFjdGl2ZSBpbnN0ZWFkIG9mIHRydXN0aW5nIHRoZSBjYWNoZWQgIm9yZGVyZWQiIHN0YXRlLgorICAgIGlmIChwbGFuLmFscmVhZHlPcmRlcmVkICYmIGFsbFdpZGdldHNTaG93biAmJiBmbG9vckNsZWFyICYmICFwbGFuLnNob3dEZXNrdG9wKSB7CiAgICAgICAgIGlmIChyZXN0b3JlZFZpc2liaWxpdHkpCiAgICAgICAgICAgICAqcmVzdG9yZWRWaXNpYmlsaXR5ID0gZmFsc2U7CiAgICAgICAgIHJldHVybjsKQEAgLTM2OCw3ICszNzQsOCBAQAogICAgIGJvb2wgcmVzdG9yZWQgPSBmYWxzZTsKICAgICBmb3IgKEhXTkQgaHcgOiB3aWRnZXRId25kcykgewogICAgICAgICBpZiAoSXNJY29uaWMoaHcpKSB7Ci0gICAgICAgICAgICBTaG93V2luZG93KGh3LCBTV19TSE9XTk9BQ1RJVkFURSk7CisgICAgICAgICAgICAvLyBTV19SRVNUT1JFIHJlbGlhYmx5IHVuLW1pbmltaXplcyBhIHdpbmRvdyB0aGF0IFNob3cgRGVza3RvcCBoaWQuCisgICAgICAgICAgICBTaG93V2luZG93KGh3LCBTV19SRVNUT1JFKTsKICAgICAgICAgICAgIHJlc3RvcmVkID0gdHJ1ZTsKICAgICAgICAgfQogICAgIH0KLS0tIGEvbmF0aXZlL2NvcmUvdWkvZGVza3RvcF93aWRnZXRzLmNwcAorKysgYi9uYXRpdmUvY29yZS91aS9kZXNrdG9wX3dpZGdldHMuY3BwCkBAIC01MDgsOSArNTA4LDE0IEBACiAgICAgaWYgKCFtb25pdG9yXyB8fCAhR2V0TW9uaXRvckluZm9XKG1vbml0b3JfLCAmbWkpKQogICAgICAgICBHZXRNb25pdG9ySW5mb1coTW9uaXRvckZyb21Qb2ludChQT0lOVHswLCAwfSwgTU9OSVRPUl9ERUZBVUxUVE9QUklNQVJZKSwgJm1pKTsKICAgICBzdGQ6OnZlY3RvcjxIV05EPiBod25kczsKLSAgICBmb3IgKGF1dG8mIHcgOiB3aWRnZXRzXykKLSAgICAgICAgaWYgKHctPnN1cmZhY2UgJiYgdy0+c3VyZmFjZS0+VmlzaWJsZSgpKQotICAgICAgICAgICAgaHduZHMucHVzaF9iYWNrKHctPnN1cmZhY2UtPkh3bmQoKSk7CisgICAgZm9yIChhdXRvJiB3IDogd2lkZ2V0c18pIHsKKyAgICAgICAgaWYgKCF3LT5zdXJmYWNlKQorICAgICAgICAgICAgY29udGludWU7CisgICAgICAgIGNvbnN0IEhXTkQgaHcgPSB3LT5zdXJmYWNlLT5Id25kKCk7CisgICAgICAgIC8vIFdpbitEIGZpeCAjMzogaW5jbHVkZSB3aWRnZXQgd2luZG93cyB0aGF0IFNob3cgRGVza3RvcCBtaW5pbWl6ZWQgb3IgaGlkLgorICAgICAgICBpZiAody0+c3VyZmFjZS0+VmlzaWJsZSgpIHx8IElzSWNvbmljKGh3KSB8fCAhSXNXaW5kb3dWaXNpYmxlKGh3KSkKKyAgICAgICAgICAgIGh3bmRzLnB1c2hfYmFjayhodyk7CisgICAgfQogICAgIGlmIChod25kcy5lbXB0eSgpKSB7CiAgICAgICAgIHpNb3ZpbmdfID0gZmFsc2U7CiAgICAgICAgIHJldHVybjsK'
+          [IO.File]::WriteAllText('wind-fix.patch', [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($b64)))
+          git apply --verbose wind-fix.patch
+          if ($LASTEXITCODE) { throw 'Failed to apply Win+D fix patch' }
+          Write-Output '--- patched lines ---'
+          Select-String -Path 'native/core/ui/widget_stacking.cpp' -Pattern 'plan.topmostFloor = false' | ForEach-Object { $_.Line }
 
       - name: Build portable package with official script
         shell: pwsh
         run: ./tools/build.ps1 -Zip
 
-      - name: Upload package as Actions artifact (fallback download)
+      - name: Upload package as Actions artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Atrium-3.2.0-widget-fix
+          name: Atrium-3.2.0-wind-fix-v2
           path: dist/Atrium-*-win-x64.zip
           if-no-files-found: error
 
@@ -50,9 +52,9 @@ jobs:
         run: |
           $zip = Get-ChildItem -LiteralPath dist -Filter 'Atrium-*-win-x64.zip' | Select-Object -First 1
           if (-not $zip) { throw 'No package zip found in dist/' }
-          gh release create v3.2.0-widget-fix `
+          gh release create v3.2.0-wind-fix-v2 `
             --repo ${{ github.repository }} `
-            --title "Atrium Desktop v3.2.0 - Win+D widget fix" `
-            --notes "Built from upstream v3.2.0 with only the Win+D desktop-widget restore fix applied. All other functionality unchanged." `
+            --title "Atrium Desktop v3.2.0 - Win+D widget fix v2" `
+            --notes "Built from upstream v3.2.0. Fix: do not promote desktop widgets to the topmost band on Show Desktop (Win+D), because Windows hides topmost windows during Show Desktop - this is why widgets vanished while icons stayed. All other functionality unchanged." `
             $zip.FullName
           if ($LASTEXITCODE) { throw 'Failed to publish release' }
